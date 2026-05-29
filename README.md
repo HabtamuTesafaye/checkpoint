@@ -79,7 +79,3 @@ Human approves → DB updates → Realtime fires → SDK resolves → Agent cont
 - **Styling**: Tailwind CSS
 - **Database**: Supabase PostgreSQL + Realtime
 - **SDKs**: Python + TypeScript
-
-## License
-
-MIT
