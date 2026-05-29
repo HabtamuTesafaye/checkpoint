@@ -1,0 +1,25 @@
+{
+  "project": "my-saas-agent",
+  "policies": [
+    {
+      "if": "risk == critical",
+      "action": "ask"
+    },
+    {
+      "if": "environment == production",
+      "action": "ask"
+    },
+    {
+      "if": "risk == low",
+      "action": "auto_approve"
+    },
+    {
+      "if": "action contains delete",
+      "action": "ask"
+    }
+  ],
+  "channel": "whatsapp",
+  "approver": "+251912345678",
+  "timeout": 3600,
+  "on_timeout": "reject"
+}

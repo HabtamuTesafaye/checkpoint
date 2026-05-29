@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Checkpoint ‖
 
-## Getting Started
+**Your AI. Your rules.**
 
-First, run the development server:
+The human-in-the-loop control layer for AI agents. One function call pauses any agent, sends a WhatsApp/Telegram notification, and resumes when a human approves.
+
+---
+
+## Quick Start
+
+### 1. Set up Supabase
+
+Create a [Supabase](https://supabase.com) project and run `supabase-schema.sql` in the SQL Editor.
+
+### 2. Configure environment
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp apps/web/.env.local.example apps/web/.env.local
+# Fill in your Supabase URL, anon key, and service role key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Run the dashboard
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd apps/web
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Use the SDK
 
-## Learn More
+**Python:**
+```python
+from checkpoint import Checkpoint
 
-To learn more about Next.js, take a look at the following resources:
+cp = Checkpoint()
+result = await cp.ask(
+    question="Deploy to production?",
+    context={"risk": "critical", "environment": "production"}
+)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+if result.approved:
+    deploy()
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**JavaScript:**
+```typescript
+import { Checkpoint } from 'checkpointai'
 
-## Deploy on Vercel
+const cp = new Checkpoint({ apiKey: process.env.SUPABASE_KEY })
+const result = await cp.ask('Send campaign to 200k users?', { risk: 'high' })
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+if (result.approved) await sendCampaign()
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Architecture
+
+```
+Agent → POST /api/approvals → Supabase DB
+                              → WhatsApp / Telegram / Email notification
+SDK subscribes to Supabase Realtime
+Human approves → DB updates → Realtime fires → SDK resolves → Agent continues
+```
+
+## Notification Channels
+
+| Channel | Provider | Status |
+|---------|----------|--------|
+| WhatsApp | CallMeBot | ✅ Ready |
+| Telegram | Bot API | ✅ Ready |
+| Email | Resend | ✅ Ready |
+| Slack | — | 🔜 Coming soon |
+
+## Tech Stack
+
+- **Frontend + API**: Next.js 14 App Router
+- **Styling**: Tailwind CSS
+- **Database**: Supabase PostgreSQL + Realtime
+- **SDKs**: Python + TypeScript
+
+## License
+
+MIT

@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-sans: var(--font-geist-sans), sans-serif;
+  
+  --color-bg-base: #060807;
+  --color-bg-surface: #0D110C;
+  --color-bg-elevated: #111510;
+  --color-bg-code: #080A07;
+  
+  --color-border-color: #1A2018;
+  --color-border-focus: #2A3A28;
+  
+  --color-text-primary: #C8CFC4;
+  --color-text-muted: #5A6054;
+  --color-text-dim: #3A4035;
+  --color-text-faint: #1E2A1A;
+  
+  --color-amber-primary: #F5A623;
+  --color-amber-dim: #F5A62330;
+  --color-amber-border: #F5A62340;
+  
+  --color-critical: #EF4444;
+  --color-critical-dim: #EF444415;
+  --color-critical-bdr: #EF444430;
+  
+  --color-success: #22C55E;
+  --color-success-dim: #22C55E15;
+  --color-success-bdr: #22C55E30;
+  
+  --color-medium: #EAB308;
+  --color-medium-dim: #EAB30815;
+  
+  --color-blue-primary: #60A5FA;
+  --color-blue-dim: #60A5FA15;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(26, 32, 24, 0.2) 2px, rgba(26, 32, 24, 0.2) 4px);
+  background-attachment: fixed;
+}
